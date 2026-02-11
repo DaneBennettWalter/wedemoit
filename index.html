@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Demo It — Professional Demolition Services in Texas</title>
+<meta name="description" content="Professional demolition services across Texas. Residential, commercial, and selective demo. Licensed, insured, fast. Get a free quote today.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg: #111;
+    --surface: #1a1a1a;
+    --border: #333;
+    --text: #fff;
+    --dim: #999;
+    --accent: #ff4d00;
+    --accent-dark: #cc3d00;
+    --warning: #ffc107;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.8) 100%),
+      repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,77,0,0.03) 35px, rgba(255,77,0,0.03) 70px);
+    z-index: 0;
+  }
+  
+  .hero > * { position: relative; z-index: 1; }
+  
+  .caution-stripe {
+    height: 8px;
+    background: repeating-linear-gradient(45deg, var(--warning), var(--warning) 10px, var(--bg) 10px, var(--bg) 20px);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .brand {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+  
+  .brand .we { color: var(--text); }
+  .brand .demo { color: var(--accent); }
+  .brand .it { color: var(--text); }
+  
+  .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    color: var(--dim);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 77, 0, 0.3);
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  
+  /* Services */
+  .services {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+  }
+  
+  .section-title span { color: var(--accent); }
+  
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: all 0.3s ease;
+  }
+  
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .service-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  
+  .service-card p {
+    color: var(--dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  
+  /* Stats */
+  .stats {
+    padding: 3rem 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .stat { text-align: center; }
+  .stat-value { font-size: 2.5rem; font-weight: 900; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.3rem; }
+  
+  /* Process */
+  .process {
+    padding: 5rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  
+  .step-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+    min-width: 3rem;
+    line-height: 1;
+  }
+  
+  .step h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+  
+  .step p {
+    color: var(--dim);
+    font-size: 0.9rem;
+  }
+  
+  /* CTA Section */
+  .cta-section {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg), #1a0800);
+  }
+  
+  .cta-section h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  
+  .cta-section p {
+    color: var(--dim);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+  
+  .phone {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  
+  .phone:hover { text-decoration: underline; }
+  
+  /* Footer */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--dim);
+    border-top: 1px solid var(--border);
+  }
+  
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  
+  .family-links {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  @media (max-width: 600px) {
+    .stats-grid { gap: 2rem; }
+    .step { flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="caution-stripe"></div>
+
+<section class="hero">
+  <div class="brand"><span class="we">WE</span><span class="demo">DEMO</span><span class="it">IT</span></div>
+  <div class="tagline">Professional Demolition Services · Texas</div>
+  <div class="cta-group">
+    <a href="tel:+18179054728" class="btn btn-primary">Call Now</a>
+    <a href="mailto:dwalter@cbbtx.org?subject=Demo Quote Request" class="btn btn-outline">Get a Free Quote</a>
+  </div>
+</section>
+
+<section class="services">
+  <h2 class="section-title">What We <span>Tear Down</span></h2>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">🏚️</div>
+      <h3>Residential Demo</h3>
+      <p>Full house teardowns, garage removal, shed demolition, deck and patio removal. Clean and efficient.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Commercial Demo</h3>
+      <p>Strip-outs, tenant improvements, warehouse demolition, and commercial building teardowns of any scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>Selective Demo</h3>
+      <p>Surgical interior demolition. Remove exactly what you need while preserving the rest. Perfect for renovations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌳</div>
+      <h3>Land Clearing</h3>
+      <p>Tree removal, brush clearing, concrete slab removal, and site preparation for new construction.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗑️</div>
+      <h3>Debris Removal</h3>
+      <p>Full-service debris hauling and disposal. We leave your site clean and ready for the next phase.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♻️</div>
+      <h3>Salvage & Recycle</h3>
+      <p>We recover and recycle materials wherever possible. Good for the planet, good for your wallet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-value">500+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">24hr</div>
+      <div class="stat-label">Response</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Licensed & Insured</div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <h2 class="section-title">How It <span>Works</span></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <h3>Send Us Photos</h3>
+        <p>Snap a few photos or a quick video of what needs to come down. Text or email works.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <h3>Get Your Quote</h3>
+        <p>We'll send you a clear, no-BS quote within 24 hours. No hidden fees. No surprises.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <h3>We Demo It</h3>
+        <p>Our crew shows up on time, gets it done safely, and hauls everything away. Simple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to <span style="color: var(--accent);">Demo?</span></h2>
+  <p>Free quotes. Fast turnaround. Texas tough.</p>
+  <a href="tel:+18179054728" class="phone">(817) 905-4728</a>
+  <a href="mailto:dwalter@cbbtx.org?subject=Demo Quote Request" class="btn btn-primary">Request a Quote</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 We Demo It · A <a href="https://cbbtx.com">CBBTX</a> Company</p>
+  <div class="family-links">
+    <a href="https://cbbtx.com">CBBTX Construction</a>
+    <a href="https://brendlehotel.com">Brendle Hotel</a>
+    <a href="https://danewalter.com">Dane Walter</a>
+  </div>
+</footer>
+</body>
+</html>
